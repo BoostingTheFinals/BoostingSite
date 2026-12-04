@@ -1804,6 +1804,28 @@
       .chunks-info-wrap.open .chunks-info-popup {
         display: block;
       }
+      .live-beat {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        overflow: visible;
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .live-beat-run {
+        stroke-dasharray: 50 50;
+        animation: 1.6s linear infinite live-beat;
+      }
+      @keyframes live-beat {
+        from { stroke-dashoffset: 100; }
+        to { stroke-dashoffset: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .live-beat-run { animation: none; stroke-dasharray: none; }
+      }
     </style>
   </head>
   <body>
@@ -2183,24 +2205,7 @@
             </div>
             <div class="hero-stats fade-up">
               <div class="hero-stat">
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  height="14"
-                  stroke="var(--accent)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  width="14"
-                >
-                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
-                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
-                  <path d="M4 22h16"></path>
-                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
-                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
-                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg
-                ><span class="hero-stat-val" data-count="211">211</span
+                <svg class="live-beat" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-8 6 16 3-8h4" opacity="0.25"></path><path class="live-beat-run" pathLength="100" d="M2 12h4l3-8 6 16 3-8h4"></path></svg><span class="hero-stat-val" data-count="211">211</span
                 ><span class="hero-stat-label">Orders : S7–S12</span>
               </div>
               <div class="hero-stat">
@@ -2829,7 +2834,10 @@
                   >164</span
                 >
               </p>
-              <p class="calc-route" id="calc-route" style="margin-bottom: 1.25rem">Platinum 4 → Platinum 1</p>
+              <p class="calc-route" id="calc-route" style="margin-bottom: 0.6rem">Platinum 4 → Platinum 1</p>
+              <p style="color: var(--text-2); font-size: 0.8125rem; margin-bottom: 1.25rem">
+                <span style="color: var(--accent)">✓</span> 100% manual play
+              </p>
               <div style="background: var(--border); height: 1px; margin-bottom: 1.25rem"></div>
               <div style="flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; display: flex">
                 <div style="align-items: center; gap: 0.5rem; display: flex">
@@ -4514,8 +4522,8 @@
                       r ||= t;
                       var l,
                         i = Math.min((t - r) / 1600, 1);
-                      ((n.textContent = Math.round(((l = i) < 0.5 ? 2 * l * l : (4 - 2 * l) * l - 1) * a)),
-                        i < 1 ? requestAnimationFrame(e) : (n.textContent = a));
+                      ((n.textContent = Math.round(((l = i) < 0.5 ? 2 * l * l : (4 - 2 * l) * l - 1) * parseInt(n.getAttribute(`data-count`)))),
+                        i < 1 ? requestAnimationFrame(e) : (n.textContent = n.getAttribute(`data-count`)));
                     }),
                     t.unobserve(e.target));
                 });
