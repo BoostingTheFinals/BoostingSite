@@ -713,5 +713,48 @@ Telegram →</a
     };
     
   </script>
+<!-- Back to top button -->
+<style>
+  .to-top {
+    position: fixed; right: 1rem; bottom: 1.25rem; z-index: 97;
+    width: 44px; height: 44px; padding: 0; border-radius: 50%;
+    border: 1px solid #ff4d1c40; background: #161616; color: #ff4d1c;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s;
+  }
+  .to-top.show { opacity: 1; visibility: visible; }
+  @media (max-width: 768px) {
+    body:has(.mobile-sticky-cta) .to-top { bottom: 6rem; }
+  }
+</style>
+<button type="button" class="to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+</button>
+<script>
+  (() => {
+    const btn = document.querySelector(".to-top");
+    const update = () => btn.classList.toggle("show", window.scrollY > 600);
+    window.addEventListener("scroll", update, { passive: true });
+    btn.addEventListener("click", () => {
+      const from = window.scrollY;
+      const duration = 600; // milliseconds: higher = slower
+      let start = null;
+      let stopped = false;
+      const stop = () => (stopped = true);
+      window.addEventListener("wheel", stop, { once: true, passive: true });
+      window.addEventListener("touchstart", stop, { once: true, passive: true });
+      const step = (now) => {
+        if (stopped) return;
+        start ??= now;
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3); // fast start, soft landing
+        window.scrollTo({ top: from * (1 - eased), behavior: "instant" });
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    update();
+  })();
+</script>
 </body>
 </html>
